@@ -369,7 +369,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
   /* ── Contact Form (Railway backend /lead) ──────────────── */
   const form = document.querySelector('#contact-form');
   if (form) {
-    const WEBHOOK_URL = 'https://thecallagent-backend-production.up.railway.app/lead';
+    const WEBHOOK_URL = 'https://formulaire-live-77-216-206-82.sslip.io/lead';
 
     /* Accessibilite des erreurs (WCAG 3.3.1) : marque les champs fautifs,
        les relie au message d'erreur (lu par les lecteurs d'ecran) et
