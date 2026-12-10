@@ -32,22 +32,6 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="stylesheet" href="/css/brutalist.css" />
   <meta name="facebook-domain-verification" content="phigyg005fk0hei27hss1tkthmh3kc" />
-  <!-- Retell Chat Widget : NE SE CHARGE PAS au chargement de la page.
-       Stub inerte (type=text/plain), active au clic par js/main.js
-       (CNIL : consentement prealable aux traceurs tiers). -->
-  <script
-    id="retell-widget"
-    data-consent-src="https://dashboard.retellai.com/retell-widget.js"
-    type="text/plain" data-type="module"
-    data-public-key="key_ac3128317f7d5f92b15d188ae459"
-    data-agent-id="agent_032a66d0c88bb08e2b5bd5969c"
-    data-title="The Call Agent"
-    data-color="#FFE000"
-    data-bot-name="Call Agent"
-    data-popup-message="您好！我是 TheCallAgent 的 AI 助手。有什么可以帮您？"
-    data-show-ai-popup="true"
-    data-show-ai-popup-time="3"
-  ></script>
   <style>
     /* Mise en page « document légal » — lisible, casse normale, max-width confortable */
     .legal-wrap { max-width:820px; margin:0 auto; }
@@ -105,7 +89,7 @@
       <span class="eyebrow reveal"><span class="dot"></span> 法律</span>
       <h1 class="section-title reveal reveal-delay-1" style="margin-top:18px;"><em>隐私</em>政策与使用条款</h1>
       <p class="translation-note">本页面为参考译文。如中法文版本存在歧义，以<a href="/politique-de-confidentialite.html" hreflang="fr">法文版本</a>为准。</p>
-      <p class="legal-update reveal reveal-delay-2" style="margin-top:18px;">最后更新：2026 年 10 月 2 日</p>
+      <p class="legal-update reveal reveal-delay-2" style="margin-top:18px;">最后更新：2026 年 12 月 10 日</p>
     </div>
   </div>
 </section>
@@ -151,7 +135,7 @@
           <li><strong>留言内容</strong>（必填）</li>
           <li><strong>同意</strong>：通过表单中的《通用数据保护条例》（GDPR）复选框记录您的明确同意</li>
         </ul>
-        <p>这些数据以加密方式（HTTPS）传输至我们托管于 Railway 的应用服务器，再由该服务器转交我们的团队进行处理。</p>
+        <p>这些数据以加密方式（HTTPS）传输至我们托管于 Contabo GmbH（德国）的应用服务器，再由该服务器转交我们的团队进行处理。</p>
 
         <h3>3.2 平台 — 客户使用（app.thecallagent.com）</h3>
         <p>在您使用合作伙伴平台的过程中，我们仅收集以下数据：</p>
@@ -169,6 +153,11 @@
         <p>根据《欧盟人工智能法案》（欧盟第 2024/1689 号条例）第 50 条，客服会在通话伊始告知对方其正在与人工智能系统交流。对方还将被告知通话可能被录音、录音的目的以及其反对录音的权利。</p>
         <p>通话录音的保存期限最长为 <strong>6 个月</strong>，除非与客户另行约定了基于其目的而合理的不同期限。被呼叫方向相关企业行使其权利；TheCallAgent 协助该企业予以答复。</p>
 
+        <h3>3.4 网站 — 语音助手</h3>
+        <p>本网站提供一个可在浏览器中直接通话的语音助手。只有在您点击“开始通话”后它才会启动，此时浏览器会请求使用麦克风。通话期间，我们会处理您的声音、对话内容以及您选择提供的信息（姓名、电子邮箱、电话、需求、演示时段），以及您发起通话的页面地址及其语言。</p>
+        <p>该助手是一个人工智能系统（欧盟第 2024/1689 号条例第 50 条）。它托管在我们自己位于 Contabo GmbH（德国）的服务器上。语音识别与语音合成由 ElevenLabs 提供；回复由 Anthropic（Claude）生成。</p>
+        <p>通话将被录音并转写。转写文本会通过电子邮件发送给我们的团队，以处理您的请求。如果您预约了演示，预约将记入我们的 Google 日历。保存在我们服务器上的录音和转写文本最迟在通话后 <strong>6 个月</strong>内删除；通过电子邮件收到的转写文本适用联系请求的保存期限（第 12.1 节）。</p>
+
         <h2 class="clause"><span class="num">04</span>处理目的与法律依据</h2>
         <table class="legal-table">
           <thead>
@@ -180,6 +169,10 @@
           <tbody>
             <tr>
               <td>回复您的联系或演示请求</td>
+              <td>同意（第 6.1.a 条）+ 合法利益（第 6.1.f 条）</td>
+            </tr>
+            <tr>
+              <td>回复通过网站语音助手提出的请求并安排演示</td>
               <td>同意（第 6.1.a 条）+ 合法利益（第 6.1.f 条）</td>
             </tr>
             <tr>
@@ -235,28 +228,30 @@
         <p>我们的技术数据处理者仅在其任务的严格范围内访问您的数据：</p>
         <ul>
           <li><strong>IONOS SE</strong>（德国）：展示网站托管</li>
-          <li><strong>Railway</strong>（美国）：托管接收联系表单的应用服务器</li>
+          <li><strong>Contabo GmbH</strong>（德国）：托管接收联系表单的应用服务器以及网站语音助手（通话录音与转写文本）</li>
+          <li><strong>Resend</strong>（美国）：发送通知邮件（联系请求、语音助手转写文本）</li>
           <li><strong>n8n</strong>：内部处理流程自动化（工作流）</li>
           <li><strong>Supabase</strong>：平台的数据库与身份验证</li>
-          <li><strong>Retell AI</strong>（美国）：网站的聊天助手（仅在您请求时加载），以及平台的通话管理</li>
+          <li><strong>Retell AI</strong>（美国）：平台的通话管理</li>
+          <li><strong>ElevenLabs</strong>（美国）：网站语音助手的语音识别与语音合成</li>
           <li><strong>Google LLC</strong>（美国）：演示预约日历（仅在您请求时加载），以及字体服务（Google Fonts）</li>
           <li><strong>Composio</strong>（美国）：管理您选择接入平台的工具的 OAuth 连接</li>
           <li><strong>Airtable</strong>（美国）：平台的 CRM 与联系人管理</li>
           <li><strong>Twilio</strong>（美国）：发送短信</li>
-          <li><strong>Anthropic</strong>（美国）：平台对话请求的 AI 处理</li>
+          <li><strong>Anthropic</strong>（美国）：平台对话请求及网站语音助手的 AI 处理</li>
         </ul>
 
         <h2 class="clause"><span class="num">09</span>欧盟境外数据传输</h2>
-        <p>我们的多家数据处理者设立于美国（Railway、Retell AI、Google、Composio、Airtable、Twilio、Anthropic）。它们的参与可能涉及将数据传输至欧盟境外。视服务提供商而定，此类传输受欧盟委员会 2023 年 7 月 10 日充分性认定决定（<em>EU-US Data Privacy Framework</em>，欧美数据隐私框架）的规范（当该服务提供商已获得相关认证时），或受欧盟委员会通过的标准合同条款的规范。</p>
+        <p>我们的多家数据处理者设立于美国（Retell AI、ElevenLabs、Resend、Google、Composio、Airtable、Twilio、Anthropic）。它们的参与可能涉及将数据传输至欧盟境外。视服务提供商而定，此类传输受欧盟委员会 2023 年 7 月 10 日充分性认定决定（<em>EU-US Data Privacy Framework</em>，欧美数据隐私框架）的规范（当该服务提供商已获得相关认证时），或受欧盟委员会通过的标准合同条款的规范。</p>
         <p>如需了解已采取的保障措施的相关信息，请联系我们：<a href="mailto:odilon.buisson@thecallagent.com">odilon.buisson@thecallagent.com</a>。</p>
 
         <h2 class="clause"><span class="num">10</span>Cookie 与跟踪器</h2>
         <p>本网站不放置任何广告 Cookie 或受众统计 Cookie。网站未安装任何分析工具（Google Analytics、广告像素等）。</p>
-        <p>两项可能放置跟踪器的第三方服务<strong>仅在您点击</strong>相应告知按钮后才会加载：</p>
+        <p>一项可能放置跟踪器的第三方服务<strong>仅在您点击</strong>相应告知按钮后才会加载：</p>
         <ul>
-          <li><strong>Retell AI 聊天</strong>：为您推荐合适方案的自动聊天助手。</li>
           <li><strong>Google Calendar</strong>：联系页面上的演示预约日历。</li>
         </ul>
+        <p>网站语音助手托管在我们的服务器上，不放置任何跟踪器；只有在您点击“开始通话”后，它才会启动并使用麦克风。</p>
         <p>本网站的字体从 Google Fonts 加载：在此过程中，您的浏览器会将您的 IP 地址传输给 Google LLC。</p>
         <p>跟踪器的清单、其用途、有效期以及撤回同意的方式，请参阅我们的 <a href="/zh/cookie-policy.html">Cookie 政策</a>。</p>
 

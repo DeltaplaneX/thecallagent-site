@@ -20,19 +20,20 @@ function leadSucceeded(res, data) {
   return !!res && res.ok === true && !!data && data.success === true;
 }
 
-/* Variables dynamiques envoyees a l'agent Retell (attribut data-dynamic).
-   FR, EN et ZH partagent le meme agent : {{site_language}} lui donne la
-   langue de la page pour accueillir et repondre dans cette langue. */
-function retellDynamicVars(htmlLang) {
+/* Langue de l'assistant vocal, lue sur <html lang>. FR, EN et ZH ont chacun
+   leur workflow Dograh (reconnaissance vocale reglee sur la langue) ; le nom
+   est passe a l'agent dans {{initial_context.site_language}}. */
+function voiceLanguage(htmlLang) {
   const names = { fr: 'French', en: 'English', zh: 'Simplified Chinese' };
   const code = String(htmlLang || '').slice(0, 2).toLowerCase();
-  return { site_language: names[code] || names.fr };
+  const lang = names[code] ? code : 'fr';
+  return { code: lang, name: names[lang] };
 }
 
 /* ── Libellés JS par langue ─────────────────────────────────
    Les pages /en/ et /zh/ partagent ce fichier : la langue est lue sur
    <html lang>. Le texte HTML est traduit dans chaque page ; seuls les
-   messages générés ici (formulaire, launcher Retell) passent par tcaT(). */
+   messages générés ici (formulaire, assistant vocal) passent par tcaT(). */
 const TCA_LANG = ((typeof document !== 'undefined' && document.documentElement.lang) || 'fr').slice(0, 2).toLowerCase();
 const TCA_I18N = {
   fr: {
@@ -42,16 +43,9 @@ const TCA_I18N = {
     formSending: 'Envoi en cours…',
     formSent: 'Message envoyé ! Nous vous répondrons sous 24h.',
     formError: 'Une erreur est survenue. Veuillez nous contacter directement par email.',
-    tpAria: 'Assistant IA de discussion',
-    tpTitle: 'Une question ? Assistant IA',
-    tpNote: 'Ce chat automatisé vous oriente vers la bonne offre. Il est fourni par Retell AI (États-Unis) et peut déposer des traceurs nécessaires à son fonctionnement. Rien n’est chargé sans votre accord ; retrait possible à tout moment.',
-    tpDetails: 'Détails',
-    tpDetailsHref: 'politique-de-cookies.html',
-    tpAccept: 'Ouvrir le chat',
-    tpRefuse: 'Non merci',
-    tpActivated: 'Assistant de discussion activé pour cette session.',
-    tpRevoked: 'Consentement retiré. Le chat Retell ne sera plus chargé automatiquement. Rechargez la page pour le désactiver immédiatement.',
-    tpUnavailable: 'Le chat ne répond pas pour le moment.',
+    vcOpen: 'Parler à l’assistant',
+    vcAria: 'Parler à l’assistant vocal de TheCallAgent',
+    tpUnavailable: 'L’assistant vocal ne se charge pas pour le moment.',
     tpContact: 'Écrivez-nous ici',
     tpContactHref: '/contact.html',
     tpClose: 'Fermer'
@@ -63,16 +57,9 @@ const TCA_I18N = {
     formSending: 'Sending…',
     formSent: 'Message sent! We will get back to you within 24 hours.',
     formError: 'Something went wrong. Please contact us directly by email.',
-    tpAria: 'AI chat assistant',
-    tpTitle: 'A question? AI assistant',
-    tpNote: 'This automated chat points you to the right offer. It is provided by Retell AI (United States) and may set trackers required for it to work. Nothing is loaded without your consent; you can withdraw it at any time.',
-    tpDetails: 'Details',
-    tpDetailsHref: '/en/cookie-policy.html',
-    tpAccept: 'Open the chat',
-    tpRefuse: 'No thanks',
-    tpActivated: 'Chat assistant enabled for this session.',
-    tpRevoked: 'Consent withdrawn. The Retell chat will no longer load automatically. Reload the page to disable it immediately.',
-    tpUnavailable: 'The chat is not responding right now.',
+    vcOpen: 'Talk to the assistant',
+    vcAria: 'Talk to the TheCallAgent voice assistant',
+    tpUnavailable: 'The voice assistant cannot load right now.',
     tpContact: 'Write to us here',
     tpContactHref: '/en/contact.html',
     tpClose: 'Close'
@@ -84,16 +71,9 @@ const TCA_I18N = {
     formSending: '发送中…',
     formSent: '消息已发送！我们将在 24 小时内回复您。',
     formError: '发生错误，请直接通过电子邮件联系我们。',
-    tpAria: 'AI 聊天助手',
-    tpTitle: '有问题？AI 助手',
-    tpNote: '此自动聊天可为您推荐合适的方案。它由 Retell AI（美国）提供，可能会设置其运行所需的跟踪器。未经您同意不会加载任何内容；您可随时撤回同意。',
-    tpDetails: '详情',
-    tpDetailsHref: '/zh/cookie-policy.html',
-    tpAccept: '打开聊天',
-    tpRefuse: '不用了，谢谢',
-    tpActivated: '本次会话已启用聊天助手。',
-    tpRevoked: '已撤回同意。Retell 聊天将不再自动加载。请刷新页面以立即停用。',
-    tpUnavailable: '聊天暂时无响应。',
+    vcOpen: '与助手通话',
+    vcAria: '与 TheCallAgent 语音助手通话',
+    tpUnavailable: '语音助手暂时无法加载。',
     tpContact: '请在此给我们留言',
     tpContactHref: '/zh/contact.html',
     tpClose: '关闭'
@@ -793,168 +773,117 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
 
 /* Expose pure helpers for unit tests (no-op in the browser). */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { leadSucceeded, retellDynamicVars };
+  module.exports = { leadSucceeded, voiceLanguage };
 }
 /* ─────────────────────────────────────────────────────────
-   Services tiers charges AU CLIC (CNIL, art. 82 loi I&L)
-   Retell AI (chat ecrit d'orientation) et Google Calendar (iframe) peuvent
-   deposer des traceurs : rien n'est charge tant que le visiteur
-   n'a pas clique sur un bouton qui l'informe du service tiers.
-   Le choix Retell est memorise pour la session (sessionStorage),
-   retirable depuis politique-de-cookies.html ([data-tp-revoke]).
+   Assistant vocal (Dograh auto-heberge) et services tiers AU CLIC
+   - Assistant vocal : aucun script tiers ni traceur. Le bouton charge
+     js/voice-widget.js au clic ; le micro et la connexion a Dograh ne
+     demarrent qu'au clic sur « Demarrer l'appel », apres l'information
+     sur l'enregistrement et la transcription.
+   - Google Calendar (iframe) : peut deposer des traceurs, donc charge
+     seulement au clic (CNIL, art. 82 loi I&L).
    ───────────────────────────────────────────────────────── */
+const TCA_VOICE = {
+  base: 'https://dograh.thecallagent.com',
+  // Jetons d'integration publics Dograh, un par langue de page (transcription
+  // et voix propres a chaque langue) : limites aux domaines thecallagent.com
+  // et plafonnes en nombre d'appels cote serveur.
+  tokens: {
+    fr: 'emb_KAtbwzN4sSZzamcSeRwj1FYOpX891uHwHwkm4aQdTSM',
+    en: 'emb_d_cyDRrXJW4tFVscu3zUOLDnc4YjBocwOsmP1WWZooQ',
+    zh: 'emb_OxrQuhk-IXy-nsTif84gk0Ft9_X93ZiJWiOEjWBCaT0'
+  }
+};
+
 (function thirdPartyOnClick() {
   if (typeof document === 'undefined') return;   // require() sans DOM (tests Node)
-  const RETELL_KEY = 'tca-consent-retell';
-  const RETELL_DISMISS_KEY = 'tca-consent-retell-refus';
+  let loading = null;
 
-  function remember(key, on) {
-    try { on ? sessionStorage.setItem(key, '1') : sessionStorage.removeItem(key); } catch (_) { /* stockage bloque */ }
-  }
-  function remembered(key) {
-    try { return sessionStorage.getItem(key) === '1'; } catch (_) { return false; }
-  }
-
-  // Retell : recree une vraie <script type="module"> a partir du stub inerte.
-  // open = le visiteur vient de cliquer pour discuter : la conversation
-  // s'ouvre directement (sinon il fallait recliquer sur la bulle).
-  function loadRetell(stub, open) {
-    if (stub.dataset.loaded) return;
-    stub.dataset.loaded = '1';
-    const s = document.createElement('script');
-    Array.from(stub.attributes).forEach(({ name, value }) => {
-      if (['id', 'type', 'data-type', 'data-consent-src', 'data-loaded'].includes(name)) return;
-      s.setAttribute(name, value);
-    });
-    if (!s.hasAttribute('data-dynamic')) {
-      s.setAttribute('data-dynamic', JSON.stringify(retellDynamicVars(document.documentElement.lang)));
+  function loadVoice() {
+    if (window.TCAVoice) return Promise.resolve(window.TCAVoice);
+    if (!loading) {
+      loading = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = '/js/voice-widget.js?v=20261210g';
+        s.async = true;
+        s.onload = () => (window.TCAVoice ? resolve(window.TCAVoice) : reject(new Error('voice')));
+        s.onerror = () => { loading = null; reject(new Error('voice')); };
+        document.head.appendChild(s);
+      });
     }
-    if (open) s.setAttribute('data-auto-open', 'true');
-    s.addEventListener('load', () => guardRetellFab(open));
-    s.addEventListener('error', showRetellUnavailable);   // script bloque (bloqueur de pubs, reseau)
-    stub.removeAttribute('id');            // le widget se lit par cet id
-    s.id = 'retell-widget';
-    s.type = stub.dataset.type || 'module';
-    s.src = stub.dataset.consentSrc;
-    document.head.appendChild(s);
+    return loading;
   }
 
-  // Le widget met 3 a 7 s a ouvrir une conversation (creation du chat puis
-  // message d'accueil genere) sans aucun retour visuel, et chaque clic de plus
-  // relance l'ouverture : fenetre refermee aussitot ou conversation en double.
-  // Pendant l'ouverture, la bulle tourne et ignore les clics ; si rien ne
-  // s'ouvre (echec cote Retell), on oriente vers la page contact.
-  const RETELL_OPEN_TIMEOUT = 15000;
-  function guardRetellFab(openingNow) {
-    const host = Array.from(document.body.children)
-      .find(el => el.shadowRoot && el.shadowRoot.getElementById('retell-fab'));
-    if (!host) return;
-    const root = host.shadowRoot;
-    const fab = root.getElementById('retell-fab');
-    const win = root.getElementById('retell-chat');
-    const isOpen = () => !!win && win.style.display === 'flex';
-    let timer = null;
-
-    const style = document.createElement('style');
-    style.textContent =
-      '#retell-fab[aria-busy="true"]{cursor:progress}' +
-      '#retell-fab[aria-busy="true"]>*{animation:tca-spin 1s linear infinite}' +
-      '@keyframes tca-spin{to{transform:rotate(360deg)}}' +
-      '@media (prefers-reduced-motion:reduce){#retell-fab[aria-busy="true"]>*{animation:none;opacity:.5}}';
-    root.appendChild(style);
-
-    function settle() {
-      clearTimeout(timer);
-      timer = null;
-      fab.removeAttribute('aria-busy');
-    }
-    function start() {
-      fab.setAttribute('aria-busy', 'true');
-      timer = setTimeout(() => {
-        settle();
-        if (!isOpen()) showRetellUnavailable();
-      }, RETELL_OPEN_TIMEOUT);
-    }
-
-    if (win) {
-      new MutationObserver(() => { if (timer && isOpen()) settle(); })
-        .observe(win, { attributes: true, attributeFilter: ['style'] });
-    }
-    // Phase de capture sur la shadow root : passe avant le gestionnaire du widget.
-    root.addEventListener('click', e => {
-      if (!fab.contains(e.target)) return;
-      if (timer) {
-        e.stopImmediatePropagation();
-        e.preventDefault();
-      } else if (!isOpen()) {
-        start();
-      }
-    }, true);
-    if (openingNow && !isOpen()) start();
-  }
-
-  function showRetellUnavailable() {
-    if (document.querySelector('.tp-launcher')) return;
+  function showVoiceUnavailable() {
+    if (document.querySelector('.tca-voice-notice')) return;
     const box = document.createElement('div');
-    box.className = 'tp-launcher tp-launcher--notice';
+    box.className = 'tca-voice-notice';
     box.setAttribute('role', 'status');
     box.innerHTML =
-      '<p class="tp-launcher-note">' + tcaT('tpUnavailable') + ' ' +
-      '<a href="' + tcaT('tpContactHref') + '">' + tcaT('tpContact') + '</a></p>' +
-      '<div class="tp-launcher-actions">' +
-      '<button type="button" class="tp-launcher-btn tp-launcher-btn--alt">' + tcaT('tpClose') + '</button>' +
-      '</div>';
+      '<p>' + tcaT('tpUnavailable') + ' <a href="' + tcaT('tpContactHref') + '">' + tcaT('tpContact') + '</a></p>' +
+      '<button type="button">' + tcaT('tpClose') + '</button>';
     box.querySelector('button').addEventListener('click', () => box.remove());
     document.body.appendChild(box);
   }
 
-  function mountRetellLauncher(stub, trigger) {
-    // Information CNIL affichee AVANT tout chargement : identite du tiers,
-    // finalite, traceurs, consequence du refus, droit de retrait.
-    // Accepter et refuser ont la meme taille et le meme poids.
-    const wrap = document.createElement('div');
-    wrap.className = 'tp-launcher';
-    wrap.setAttribute('role', 'region');
-    wrap.setAttribute('aria-label', tcaT('tpAria'));
-    wrap.innerHTML =
-      '<p class="tp-launcher-ttl">' + tcaT('tpTitle') + '</p>' +
-      '<p class="tp-launcher-note">' + tcaT('tpNote') + ' ' +
-      '<a href="' + tcaT('tpDetailsHref') + '">' + tcaT('tpDetails') + '</a></p>' +
-      '<div class="tp-launcher-actions">' +
-      '<button type="button" class="tp-launcher-btn" data-tp="accept">' + tcaT('tpAccept') + '</button>' +
-      '<button type="button" class="tp-launcher-btn tp-launcher-btn--alt" data-tp="refuse">' + tcaT('tpRefuse') + '</button>' +
-      '</div>';
-    wrap.querySelector('[data-tp="accept"]').addEventListener('click', () => {
-      remember(RETELL_KEY, true);
-      wrap.remove();
-      loadRetell(stub, true);
-    });
-    wrap.querySelector('[data-tp="refuse"]').addEventListener('click', () => {
-      remember(RETELL_DISMISS_KEY, true);   // memorise le refus pour la session
-      wrap.remove();
-      if (trigger) {
-        trigger.hidden = false;
-        trigger.focus();
-      }
-    });
-    document.body.appendChild(wrap);
-    if (trigger) wrap.querySelector('[data-tp="accept"]').focus();
+  function openVoice(trigger) {
+    const lang = voiceLanguage(document.documentElement.lang);
+    const token = TCA_VOICE.tokens[lang.code] || TCA_VOICE.tokens.fr;
+    if (!token) { showVoiceUnavailable(); return; }
+    if (trigger) trigger.setAttribute('aria-busy', 'true');
+    loadVoice()
+      .then(v => v.open({ base: TCA_VOICE.base, token, lang: lang.code, languageName: lang.name, returnFocus: trigger }))
+      .catch(showVoiceUnavailable)
+      .finally(() => { if (trigger) trigger.removeAttribute('aria-busy'); });
+  }
+
+  // Style commun (bouton flottant et message d'indisponibilite), injecte ici
+  // pour fonctionner avec toutes les feuilles de style du site.
+  function injectStyle() {
+    const style = document.createElement('style');
+    style.textContent =
+      '.tca-voice-fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:9000;display:inline-flex;align-items:center;gap:8px;' +
+      'padding:10px 14px;border:2px solid #111;background:#FFE000;color:#111;box-shadow:3px 3px 0 #111;font:800 .9rem/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}' +
+      '.tca-voice-fab:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111}' +
+      '.tca-voice-fab svg{width:18px;height:18px;flex:none}' +
+      '.tca-voice-fab[aria-busy=true]{cursor:progress;opacity:.7}' +
+      '.tca-voice-notice{position:fixed;right:16px;bottom:72px;z-index:9002;max-width:280px;padding:12px;border:2px solid #111;background:#fffdf7;color:#111;box-shadow:3px 3px 0 #111;font:14px/1.45 system-ui,sans-serif}' +
+      '.tca-voice-notice p{margin:0 0 10px}.tca-voice-notice a{color:inherit;text-decoration:underline}' +
+      '.tca-voice-notice button{width:100%;padding:8px;border:2px solid #111;background:#fffdf7;font:700 .85rem system-ui,sans-serif;cursor:pointer}' +
+      '@media(max-width:600px){.tca-voice-fab{right:10px;bottom:max(10px,env(safe-area-inset-bottom))}.tca-voice-notice{left:10px;right:10px;max-width:none}}';
+    document.head.appendChild(style);
+  }
+
+  function mountFab() {
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'tca-voice-fab';
+    fab.setAttribute('aria-label', tcaT('vcAria'));
+    fab.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' +
+      '<span>' + tcaT('vcOpen') + '</span>';
+    fab.addEventListener('click', () => openVoice(fab));
+    document.body.appendChild(fab);
   }
 
   function init() {
-    const stub = document.getElementById('retell-widget');
-    if (stub && stub.dataset.consentSrc) {
-      const trigger = document.querySelector('[data-tp-open]');
-      if (remembered(RETELL_KEY)) loadRetell(stub);
-      else if (trigger) {
-        trigger.hidden = false;
-        trigger.addEventListener('click', () => {
-          trigger.hidden = true;
-          mountRetellLauncher(stub, trigger);
-        });
-      }
-      else if (!remembered(RETELL_DISMISS_KEY) || document.querySelector('[data-tp-activate]')) mountRetellLauncher(stub);
+    injectStyle();
+    const triggers = document.querySelectorAll('[data-tp-open]');
+    if (triggers.length) {
+      triggers.forEach(t => {
+        t.hidden = false;
+        t.addEventListener('click', () => openVoice(t));
+      });
+    } else {
+      mountFab();
     }
+
+    // Bouton « ouvrir l'assistant vocal » des pages de politique.
+    document.querySelectorAll('[data-tp-activate]').forEach(btn => {
+      btn.addEventListener('click', () => openVoice(btn));
+    });
 
     const iframe = document.getElementById('booking-iframe');
     const gate = document.getElementById('calendar-consent');
@@ -966,29 +895,6 @@ if (typeof module !== 'undefined' && module.exports) {
         iframe.focus();
       });
     }
-
-    // Activation explicite depuis la page politique de cookies.
-    document.querySelectorAll('[data-tp-activate]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (!stub) return;
-        remember(RETELL_KEY, true);
-        const l = document.querySelector('.tp-launcher');
-        if (l) l.remove();
-        loadRetell(stub, true);
-        const out = document.querySelector('[data-tp-revoke-status]');
-        if (out) out.textContent = tcaT('tpActivated');
-      });
-    });
-
-    // Retrait du consentement (page politique de cookies).
-    document.querySelectorAll('[data-tp-revoke]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        remember(RETELL_KEY, false);
-        remember(RETELL_DISMISS_KEY, false);
-        const out = document.querySelector('[data-tp-revoke-status]');
-        if (out) out.textContent = tcaT('tpRevoked');
-      });
-    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
