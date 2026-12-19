@@ -10,7 +10,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), geolocation=(), microphone=(self \"https://immo.thecallagent.com\" \"https://restaurant.thecallagent.com\")"
+          "value": "camera=(), geolocation=(), microphone=(self \"https://real-estate.thecallagent.com\" \"https://restaurant.thecallagent.com\")"
         },
         {
           "key": "Referrer-Policy",
@@ -18,7 +18,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://immo.thecallagent.com https://restaurant.thecallagent.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+          "value": "default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://real-estate.thecallagent.com https://restaurant.thecallagent.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
         },
         {
           "key": "X-Content-Type-Options",
@@ -35,7 +35,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), geolocation=(), microphone=(self \"https://immo.thecallagent.com\" \"https://restaurant.thecallagent.com\")"
+          "value": "camera=(), geolocation=(), microphone=(self \"https://real-estate.thecallagent.com\" \"https://restaurant.thecallagent.com\")"
         },
         {
           "key": "Referrer-Policy",
@@ -43,7 +43,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://immo.thecallagent.com https://restaurant.thecallagent.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+          "value": "default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://real-estate.thecallagent.com https://restaurant.thecallagent.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
         },
         {
           "key": "X-Content-Type-Options",
