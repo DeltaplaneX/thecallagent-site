@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Garden salad",
+    "description": "Little gems, radish, apple, fresh herbs and lemon vinaigrette.",
+    "price_cents": 900,
+    "category": "01  ·  To start",
+    "allergens": [],
+    "photo": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "Burrata toasts",
+    "description": "Sourdough, slow-roasted tomatoes, burrata, basil and black pepper.",
+    "price_cents": 1400,
+    "category": "01  ·  To start",
+    "allergens": [
+      "milk",
+      "gluten"
+    ],
+    "photo": null
+  },
+  {
+    "name": "Tomato bisque",
+    "description": "Roasted plum tomatoes, olive oil and a spoon of fresh cream.",
+    "price_cents": 1100,
+    "category": "01  ·  To start",
+    "allergens": [
+      "milk"
+    ],
+    "photo": null
+  },
+  {
+    "name": "Grilled vegetables",
+    "description": "Seasonal market vegetables, herb oil and toasted sesame.",
+    "price_cents": 1800,
+    "category": "02  ·  Mains",
+    "allergens": [
+      "sesame"
+    ],
+    "photo": null
+  },
+  {
+    "name": "Roast chicken",
+    "description": "Rosemary chicken, roasted potatoes, green beans and pan gravy.",
+    "price_cents": 2400,
+    "category": "02  ·  Mains",
+    "allergens": [
+      "milk"
+    ],
+    "photo": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "Harbor burger",
+    "description": "Beef, sharp cheddar, pickles, house sauce and fries on a brioche bun.",
+    "price_cents": 2150,
+    "category": "02  ·  Mains",
+    "allergens": [
+      "milk",
+      "gluten",
+      "eggs",
+      "mustard",
+      "sesame"
+    ],
+    "photo": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "Pasta primavera",
+    "description": "Fresh pasta with zucchini, cherry tomatoes, basil and Parmesan.",
+    "price_cents": 2100,
+    "category": "02  ·  Mains",
+    "allergens": [
+      "gluten",
+      "milk",
+      "eggs"
+    ],
+    "photo": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "Atlantic salmon",
+    "description": "Seared salmon, asparagus, lemon butter and wild rice.",
+    "price_cents": 2800,
+    "category": "02  ·  Mains",
+    "allergens": [
+      "fish",
+      "milk"
+    ],
+    "photo": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "Chocolate cake",
+    "description": "Warm dark chocolate cake with vanilla cream.",
+    "price_cents": 1050,
+    "category": "03  ·  Desserts",
+    "allergens": [
+      "gluten",
+      "milk",
+      "eggs"
+    ],
+    "photo": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "New York cheesecake",
+    "description": "Vanilla cheesecake with berry compote and a graham cracker base.",
+    "price_cents": 1200,
+    "category": "03  ·  Desserts",
+    "allergens": [
+      "gluten",
+      "milk",
+      "eggs"
+    ],
+    "photo": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "Fresh lemonade",
+    "description": "Fresh lemons, sparkling water and mint.",
+    "price_cents": 450,
+    "category": "04  ·  Drinks",
+    "allergens": [],
+    "photo": "https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "Cold brew",
+    "description": "Slow-steeped coffee over ice.",
+    "price_cents": 550,
+    "category": "04  ·  Drinks",
+    "allergens": [],
+    "photo": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "Margherita flatbread",
+    "description": "Tomato, mozzarella, olive oil and fresh basil.",
+    "price_cents": 1650,
+    "category": "02  ·  Mains",
+    "allergens": [
+      "gluten",
+      "milk"
+    ],
+    "photo": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "Avocado egg toast",
+    "description": "Toasted sourdough, avocado, a sunny-side egg and chili flakes.",
+    "price_cents": 1350,
+    "category": "01  ·  To start",
+    "allergens": [
+      "gluten",
+      "eggs"
+    ],
+    "photo": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "Market grain bowl",
+    "description": "Rice, sweet potato, greens, avocado and a sesame dressing.",
+    "price_cents": 1600,
+    "category": "02  ·  Mains",
+    "allergens": [
+      "sesame"
+    ],
+    "photo": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "name": "Flat white",
+    "description": "Double espresso and steamed milk.",
+    "price_cents": 500,
+    "category": "04  ·  Drinks",
+    "allergens": [
+      "milk"
+    ],
+    "photo": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=1280&q=85"
+  }
+]

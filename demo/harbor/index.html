@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="/demo/harbor/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#fbf5e7">
+  <meta name="description" content="Explore the menu, check New York service hours and talk to the AI host at Harbor Street Bistro, a fictional restaurant demo.">
+  <title>Harbor Street Bistro · New York</title>
+  <link rel="icon" href="./harbor.svg">
+  <link rel="preload" href="./fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./bistro.css">
+  <script defer src="./bistro.js"></script>
+  <script defer src="../shared/voice.js"></script>
+  <link rel="stylesheet" href="../shared/voice.css">
+</head>
+<body data-venue="harbor">
+<div class="bistro" id="top">
+  <a class="skip" href="#menu">Skip to the menu</a>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="waves" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3H4a2 2 0 0 0-2 2C2 13 11 22 19 22a2 2 0 0 0 2-2v-2.5q0-1.5-1.5-2l-3-1-2.5 2a19 19 0 0 1-7-7l2-2.5-1-3Q7.5 3 6 3Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header class="mast">
+    <a class="logo" href="#top" aria-label="Harbor Street Bistro home"><span>H<span>S</span>B</span><small>New York</small></a>
+    <nav aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#visit">Hours &amp; location</a>
+      <a class="table-link" href="https://restaurant.thecallagent.com/t/36a7c6b3-79d8-477b-aefb-edc929626c49" target="_blank" rel="noopener noreferrer">Table demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+    <a class="telephone" href="tel:+12694865152" aria-label="Call Harbor Street Bistro at +1 269 486 5152">
+      <svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+1 (269) 486-5152</span>
+    </a>
+  </header>
+  <main>
+    <section class="cover" aria-labelledby="name">
+      <div class="cover-copy">
+        <img class="ship" src="./harbor.svg" width="148" height="86" alt="">
+        <h1 id="name">Harbor Street <i>Bistro</i></h1>
+        <p class="lede">Six tables on Harbor Walk. Join us for lunch,<br class="wide"> a leisurely dinner or Sunday brunch.</p>
+        <button type="button" class="host" data-call-agent><svg class="icon" aria-hidden="true"><use href="#waves"/></svg> Talk to our host</button>
+        <p class="note">AI voice demo · Microphone access required</p>
+      </div>
+      <figure class="room">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" alt="The bistro dining room with pendant lights and dark wood tables" fetchpriority="high" referrerpolicy="no-referrer">
+        <figcaption><a href="#visit"><span class="eyebrow" id="day">New York</span><span id="today">See service hours</span></a></figcaption>
+      </figure>
+    </section>
+    <section id="menu" aria-labelledby="menu-title">
+      <div class="menu-head">
+        <h2 id="menu-title">The <i>menu</i></h2>
+        <p class="menu-note">Prices in US dollars. Select a dish for details.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter menu by course" hidden></div>
+      <p class="loading" role="status">Loading the menu…</p>
+      <noscript><p>Use the Table 1 demo below to explore our menu.</p></noscript>
+      <div class="dishes"></div>
+      <div class="table">
+        <div><h3>Try table <i>one</i></h3><p>Place a demo order and follow it through the kitchen. No payment needed.</p></div>
+        <a class="link" href="https://restaurant.thecallagent.com/t/36a7c6b3-79d8-477b-aefb-edc929626c49" target="_blank" rel="noopener noreferrer">Open the table menu <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <section id="visit" aria-labelledby="visit-title">
+      <div class="details">
+        <p class="eyebrow">New York City</p>
+        <h2 id="visit-title">Join <i>us</i></h2>
+        <address>18 Harbor Walk<br>New York, NY 10011</address>
+        <a class="number" href="tel:+12694865152">+1 (269) 486-5152</a>
+        <p class="fiction">This is a fictional restaurant for demonstration only.</p>
+      </div>
+      <div class="schedule">
+        <h3>Service hours</h3><p>New York time</p>
+        <dl id="hours"></dl>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Harbor Street Bistro &nbsp;·&nbsp; Demo by TheCallAgent</p>
+    <a href="../hudson/">Explore Hudson Realty <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="dish-title">
+    <form method="dialog"><button aria-label="Close dish details" type="submit" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+    <div id="photo"></div>
+    <div class="dish-info">
+      <div class="eyebrow" id="course"></div>
+      <h3 id="dish-title"></h3>
+      <strong id="price"></strong>
+      <p id="description"></p>
+      <p class="allergens" id="allergens"></p>
+      <small>Tell the restaurant team about any food allergies before you order.</small>
+    </div>
+  </dialog>
+</div>
+</body>
+</html>

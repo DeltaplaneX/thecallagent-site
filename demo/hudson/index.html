@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <base href="/demo/hudson/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Explore Hudson Realty’s fictional New York listings and talk to Léa, the agency’s AI voice assistant. A Call Agent Immo demonstration.">
+  <title>Hudson Realty · New York properties</title>
+  <link rel="stylesheet" href="./hudson.css">
+  <script defer src="./hudson.js"></script>
+  <script defer src="../shared/voice.js"></script>
+  <link rel="stylesheet" href="../shared/voice.css">
+</head>
+<body data-venue="hudson">
+<div class="hudson" id="top">
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 46 48">
+      <path d="M2 46h42M5 46V14l8-5v37m4 0V6l6-4 6 4v40m4 0V9l8 5v32M5 22h36M5 26h36M23 2v20m0 5v19"/>
+    </symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path stroke-width="2" d="M2 10v4m4-8v12m4-16v20m4-15v10m4-13v16m4-11v6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 2a13 13 0 0 0 6.5 6.5l2-2.5 5 2v3c0 2-2 3-4 2C10 19 5 14 3 7 2 5 3 3 5 3Z"/></symbol>
+  </svg>
+  <a href="#listings" class="skip">Skip to listings</a>
+  <header class="frame mast">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Hudson Realty</a>
+    <nav aria-label="Main">
+      <a href="#listings">Properties</a>
+      <a href="#team">Our team</a>
+    </nav>
+    <a class="line" aria-label="Call Hudson Realty at +1 510 945 3027" href="tel:+15109453027">
+      <svg aria-hidden="true"><use href="#phone"/></svg><span>+1 510 945 3027</span>
+    </a>
+  </header>
+  <main>
+    <section class="frame intro" aria-labelledby="title">
+      <div class="copy">
+        <div class="eyebrow">New York &nbsp; / &nbsp; Demo agency</div>
+        <h1 id="title">At home in<br><em>New York.</em></h1>
+        <p>Start with a neighborhood, a budget or a listing. Léa, our AI assistant, can talk you through the details and help plan a viewing.</p>
+        <div class="actions">
+          <button type="button" class="voice" data-call-agent><svg aria-hidden="true"><use href="#wave"/></svg>Talk to Léa</button>
+          <a class="browse" href="#listings">Explore properties <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="cover" aria-label="Featured properties" role="group">
+        <img id="featurePhoto" fetchpriority="high" width="1300" height="1040" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" alt="Sunlit residential interior">
+        <div class="caption" hidden>
+          <button id="featured" aria-live="polite">
+            <span id="featureRef" class="small"></span>
+            <span id="featureName"></span>
+          </button>
+          <div class="pager">
+            <button id="previous" aria-label="Previous property"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="next" aria-label="Next property"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="frame stock" id="listings" aria-labelledby="collection">
+      <div class="stock-head">
+        <h2 id="collection">Properties for sale</h2>
+        <div class="tools" hidden>
+          <label><span>Type</span><select id="kind"><option value="">All properties</option><option value="appartement">Apartments</option><option value="maison">Houses</option><option value="local">Commercial</option></select></label>
+          <label><span>Budget</span><select id="budget"><option value="">Any price</option><option value="350000">Up to $350k</option><option value="600000">Up to $600k</option><option value="800000">Up to $800k</option></select></label>
+          <label><span>Bedrooms</span><select id="beds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+        </div>
+      </div>
+      <div class="status"><span role="status" id="count">Loading listings…</span><button id="clear" hidden>Clear filters</button></div>
+      <div id="cards"></div>
+      <noscript>Turn on JavaScript to see the properties, or call +1 510 945 3027 for details.</noscript>
+    </section>
+    <section class="team" id="team" aria-labelledby="teamTitle">
+      <div class="frame">
+        <div>
+          <div class="eyebrow">The Hudson team</div>
+          <h2 id="teamTitle">Come see it<br><em>in person.</em></h2>
+        </div>
+        <div>
+          <p>Maya Chen and Elliot Brooks handle viewings. Give Léa a listing reference and a time that works for you. All appointments follow New York time.</p>
+          <button class="voice" data-call-agent><svg aria-hidden="true"><use href="#wave"/></svg>Talk to Léa</button>
+          <a class="line" href="tel:+15109453027">+1 510 945 3027</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="frame">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Hudson Realty</a>
+    <p>A Call Agent Immo demo. The agency and properties are fictional. Calls may be recorded. Please use fictional contact details.</p>
+    <a class="sibling" href="../harbor/">Visit Harbor Street Bistro ↗</a>
+  </footer>
+  <dialog id="details" aria-labelledby="detailName">
+    <button id="close" aria-label="Close property details" autofocus>×</button>
+    <img id="detailPhoto" alt="">
+    <div class="inner">
+      <div id="detailRef" class="small"></div>
+      <h2 id="detailName"></h2>
+      <div id="detailFacts"></div>
+      <p id="description"></p>
+      <p class="prompt" id="prompt"></p>
+      <button class="voice" data-call-agent><svg aria-hidden="true"><use href="#wave"/></svg>Talk to Léa</button>
+    </div>
+  </dialog>
+</div>
+</body>
+</html>

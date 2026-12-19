@@ -1,0 +1,131 @@
+[
+  {
+    "ref": "HUD-204",
+    "type": "appartement",
+    "status": "mandat_simple",
+    "address": "Hudson Landing · Unit 204",
+    "city": "New York",
+    "postal_code": "10027",
+    "price": 340000,
+    "surface_m2": 75,
+    "rooms": 3,
+    "bedrooms": 2,
+    "description": "A bright two-bedroom apartment in West Harlem with an open kitchen, an elevator and a balcony facing the courtyard. Near the waterfront greenway.",
+    "features": {
+      "etage": 2,
+      "ascenseur": true,
+      "balcon": true
+    },
+    "photo": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "ref": "HUD-318",
+    "type": "appartement",
+    "status": "mandat_exclusif",
+    "address": "Maple Yard · Unit 318",
+    "city": "Brooklyn",
+    "postal_code": "11205",
+    "price": 595000,
+    "surface_m2": 88,
+    "rooms": 4,
+    "bedrooms": 2,
+    "description": "A renovated corner apartment in Clinton Hill with hardwood floors, a separate home office and an eat-in kitchen. Shared roof deck.",
+    "features": {
+      "etage": 3,
+      "refaitANeuf": true,
+      "terrasse": true
+    },
+    "photo": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "ref": "HUD-112",
+    "type": "appartement",
+    "status": "mandat_simple",
+    "address": "Orchard Court · Unit 12",
+    "city": "Queens",
+    "postal_code": "11106",
+    "price": 325000,
+    "surface_m2": 48,
+    "rooms": 2,
+    "bedrooms": 1,
+    "description": "A one-bedroom apartment in Astoria with a sunny living room, laundry in the building and bicycle storage.",
+    "features": {
+      "etage": 1,
+      "cour": true
+    },
+    "photo": "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "ref": "HUD-415",
+    "type": "maison",
+    "status": "mandat_exclusif",
+    "address": "Hudson Gardens · House 15",
+    "city": "Yonkers",
+    "postal_code": "10701",
+    "price": 785000,
+    "surface_m2": 152,
+    "rooms": 6,
+    "bedrooms": 3,
+    "description": "Three-bedroom detached house with a private garden, a two-car garage and space for a home office. Easy access to the commuter rail station.",
+    "features": {
+      "garage": true,
+      "jardin": true,
+      "parking": true
+    },
+    "photo": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "ref": "HUD-620",
+    "type": "maison",
+    "status": "sous_offre",
+    "address": "Bay View Mews · House 20",
+    "city": "Staten Island",
+    "postal_code": "10301",
+    "price": 910000,
+    "surface_m2": 189,
+    "rooms": 7,
+    "bedrooms": 4,
+    "description": "Four bedrooms, a family room, private patio and covered parking. An offer is currently under review.",
+    "features": {
+      "parking": true,
+      "terrasse": true
+    },
+    "photo": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "ref": "HUD-507",
+    "type": "appartement",
+    "status": "mandat_simple",
+    "address": "Riverside Court · Unit 507",
+    "city": "New York",
+    "postal_code": "10025",
+    "price": 845000,
+    "surface_m2": 104,
+    "rooms": 4,
+    "bedrooms": 2,
+    "description": "Two bedrooms near Riverside Park, a spacious living room with high ceilings, a doorman and elevator access.",
+    "features": {
+      "etage": 5,
+      "ascenseur": true
+    },
+    "photo": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1280&q=85"
+  },
+  {
+    "ref": "HUD-820",
+    "type": "local",
+    "status": "mandat_simple",
+    "address": "Mercer Studios · Suite 8",
+    "city": "Brooklyn",
+    "postal_code": "11201",
+    "price": 680000,
+    "surface_m2": 125,
+    "rooms": 4,
+    "bedrooms": 0,
+    "description": "Flexible office in Downtown Brooklyn with a meeting room, street access and high ceilings. Call the office about permitted uses.",
+    "features": {
+      "vitrine": true,
+      "refaitANeuf": true
+    },
+    "photo": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1280&q=85"
+  }
+]
