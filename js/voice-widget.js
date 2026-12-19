@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────
    Widget vocal TheCallAgent (Dograh auto-hébergé, WebRTC)
    Même présentation que les widgets Callagent Immo et Restauration :
-   carte, scène sombre à 13 barres animées, statut annoncé, Démarrer/Raccrocher.
+   couronne audio réelle autour du logo, statut annoncé, Démarrer/Raccrocher.
 
    Chargé à la demande par js/main.js (premier clic sur « Parler à
    l'assistant ») : aucune requête vers Dograh et aucun accès au micro
@@ -122,28 +122,30 @@
       '.tcv button:focus-visible,.tcv a:focus-visible{outline:3px solid #b06142;outline-offset:3px}' +
       '.tcv small{display:block;color:var(--muted);font-size:11.5px;line-height:1.45;margin-top:16px}' +
       '.tcv[hidden],.tcv [hidden]{display:none!important}' +
-      '@media(max-width:600px){.tcv{right:10px;left:10px;bottom:10px;width:auto}}' +
-      '@media(prefers-reduced-motion:no-preference){' +
-      '.tcv[data-state=connecting] .tcv-core{animation:tcv-pulse 1.4s ease-in-out infinite}' +
-      '@keyframes tcv-pulse{0%,100%{transform:scale(1)}50%{transform:scale(.93)}}}';
+      '@media(max-width:600px){.tcv{right:10px;left:10px;bottom:10px;width:auto}}';
   }
 
   /* Spectrogramme circulaire : jaune quand l'assistant parle, blanc quand le
-     visiteur parle, respiration lente au repos. */
-  function makeRing(canvas, panel) {
+     visiteur parle. Aucun signal fictif au repos. */
+  function makeRing(canvas) {
     var g = canvas.getContext('2d');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var level = new Float32Array(RING);
     var bot = null, user = null, ctx = null, raf = 0;
-    var botData = null, userData = null;
+    var botData = null, userData = null, output = null;
+    var inputs = new Map();
 
-    function analyser(stream) {
+    function analyser(kind, stream) {
       var a = ctx.createAnalyser();
       a.fftSize = 256;
       a.smoothingTimeConstant = 0.72;
       a.minDecibels = -72;   // le bruit de pièce reste sous le seuil
       a.maxDecibels = -22;
-      ctx.createMediaStreamSource(stream).connect(a);
+      var prior = inputs.get(kind);
+      if (prior) prior.disconnect();
+      var source = ctx.createMediaStreamSource(stream);
+      source.connect(a);
+      inputs.set(kind, source);
       return a;
     }
     function band(data, i) {
@@ -153,28 +155,25 @@
       var bin = 2 + Math.floor(Math.pow(k / half, 1.6) * 44);
       return Math.max(0, (data[bin] / 255 - 0.12) / 0.88);
     }
-    function draw(now) {
+    function draw() {
       var dpr = window.devicePixelRatio || 1;
       var w = canvas.clientWidth, h = canvas.clientHeight;
       if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, w, h);
       var cx = w / 2, cy = h / 2, r0 = 60;
-      if (bot) bot.getByteFrequencyData(botData);
+      if (bot) {
+        if (output && (output.paused || output.muted || !output.volume)) botData.fill(0);
+        else bot.getByteFrequencyData(botData);
+      }
       if (user) user.getByteFrequencyData(userData);
-      var state = panel.getAttribute('data-state');
-      var t = (now || 0) / 1000;
       for (var i = 0; i < RING; i++) {
         var b = bot ? band(botData, i) : 0;
         var u = user ? band(userData, i) * 0.9 : 0;
         if (u < 0.1) u = 0;                // porte de bruit côté micro
-        var target;
-        if (b > 0.04 || u > 0) target = Math.max(b, u);
-        else if (reduce) target = 0.08;
-        else if (state === 'connecting') target = 0.12 + 0.18 * Math.max(0, Math.sin(t * 5 - i * 0.35));
-        else target = 0.07 + 0.05 * Math.sin(t * 1.6 + i * 0.26);
-        level[i] += (target - level[i]) * (target > level[i] ? 0.5 : 0.14);
-        var len = 4 + level[i] * 42;
+        var target = reduce ? 0 : Math.max(b > 0.04 ? b : 0, u);
+        level[i] = target ? level[i] + (target - level[i]) * 0.55 : 0;
+        var len = 4 + level[i] * 39;
         var ang = (i / RING) * Math.PI * 2 - Math.PI / 2;
         var cos = Math.cos(ang), sin = Math.sin(ang);
         g.strokeStyle = u > b + 0.05 ?'rgba(255,255,255,' + (0.55 + level[i] * 0.45) + ')' : 'rgba(255,224,0,' + (0.45 + level[i] * 0.55) + ')';
@@ -185,7 +184,7 @@
         g.lineTo(cx + cos * (r0 + len), cy + sin * (r0 + len));
         g.stroke();
       }
-      raf = requestAnimationFrame(draw);
+      raf = !reduce && (user || bot) ? requestAnimationFrame(draw) : 0;
     }
 
     return {
@@ -195,18 +194,28 @@
       prepare: function () {
         var AC = window.AudioContext || window.webkitAudioContext;
         if (!AC || ctx) return;
-        try { ctx = new AC(); } catch (_) { ctx = null; }
+        try { ctx = new AC(); if (ctx.state === 'suspended') ctx.resume().catch(function () {}); } catch (_) { ctx = null; }
       },
-      listen: function (kind, stream) {
+      listen: function (kind, stream, audio) {
         if (!ctx || !stream) return;
         try {
-          if (ctx.state === 'suspended') ctx.resume();
-          var a = analyser(stream);
+          if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+          var a = analyser(kind, stream);
+          if (kind === 'bot') output = audio;
+          if (!raf) raf = requestAnimationFrame(draw);
           var buf = new Uint8Array(a.frequencyBinCount);
           if (kind === 'bot') { bot = a; botData = buf; } else { user = a; userData = buf; }
         } catch (_) { /* visuel seulement */ }
       },
-      mute: function () { bot = null; user = null; }
+      mute: function () {
+        inputs.forEach(function (source) { source.disconnect(); });
+        inputs.clear();
+        if (ctx) ctx.close().catch(function () {});
+        bot = null; user = null; ctx = null; output = null;
+        level.fill(0);
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(draw);
+      }
     };
   }
 
@@ -249,7 +258,9 @@
     var visual = el('div', { class: 'tcv-visual', 'aria-hidden': 'true' });
     var canvas = el('canvas', { class: 'tcv-ring' });
     var core = el('span', { class: 'tcv-core' });
-    core.appendChild(el('img', { src: LOGO, alt: '', width: '76', height: '32', decoding: 'async' }));
+    var mark = el('img', { src: LOGO, alt: '', width: '76', height: '32', decoding: 'async' });
+    mark.addEventListener('error', function () { core.textContent = 'TCA'; });
+    core.appendChild(mark);
     visual.appendChild(canvas);
     visual.appendChild(core);
     panel.appendChild(visual);
@@ -265,7 +276,7 @@
     small.appendChild(el('a', { href: t.privacyHref }, t.privacy));
     panel.appendChild(small);
     document.body.appendChild(panel);
-    ring = makeRing(canvas, panel);
+    ring = makeRing(canvas);
     ring.start();
 
     function setState(state, message, withContact) {
@@ -300,7 +311,7 @@
       ring.prepare();
       ring.start();
       call = startCall(opts, {
-        media: function (kind, stream) { ring.listen(kind, stream); },
+        media: function (kind, stream, audio) { ring.listen(kind, stream, audio); },
         connecting: function () { setState('connecting', t.connecting); },
         live: function () { setState('live', t.live); },
         ended: function () { call = null; ring.mute(); setState('ended', t.ended); start.focus(); },
@@ -407,7 +418,7 @@
       pc.createDataChannel('chat', { ordered: true });
       pc.ontrack = function (e) {
         audio.srcObject = e.streams[0] || new MediaStream([e.track]);
-        hooks.media('bot', audio.srcObject);
+        hooks.media('bot', audio.srcObject, audio);
         var p = audio.play();
         if (p && p.catch) p.catch(function () { /* lecture bloquée par le navigateur */ });
       };

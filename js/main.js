@@ -805,7 +805,7 @@ const TCA_VOICE = {
     if (!loading) {
       loading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = '/js/voice-widget.js?v=20261210g';
+        s.src = '/js/voice-widget.js?v=20261219r';
         s.async = true;
         s.onload = () => (window.TCAVoice ? resolve(window.TCAVoice) : reject(new Error('voice')));
         s.onerror = () => { loading = null; reject(new Error('voice')); };

@@ -1,20 +1,39 @@
 .tca-open {overflow:hidden}
-body[data-venue] {--tca-ink:#123c35;--tca-surface:#f9f8f3}
-body[data-venue=harbor] {--tca-ink:#681f27;--tca-surface:#fff8ef}
+body[data-venue] {--tca-ink:#113d32;--tca-surface:#f8faf6;--tca-copy:#4d625b;--tca-line:#113d321a;--tca-font:'Bodoni',serif}
+body[data-venue=harbor] {--tca-ink:#6c202a;--tca-surface:#fffaf4;--tca-copy:#69544b;--tca-line:#6c202a1a}
 .tca-dock,.tca-sheet,.tca-sheet button,.tca-sheet .tca-note {font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:normal;text-transform:none}
 .tca-dock {display:flex;align-items:center;gap:10px;position:fixed;z-index:35;inset:auto max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) auto;color:#fff;background:var(--tca-ink);border:1px solid #ffffff40;border-radius:50px;box-shadow:0 6px 22px #1717102a;padding:14px 20px;cursor:pointer;transition:box-shadow .2s}
 .tca-dock:hover {box-shadow:0 7px 26px #17171055}
 .tca-dock:focus-visible,.tca-sheet button:focus-visible {outline:3px solid #c88740;outline-offset:3px}
 body:has(dialog[open]) .tca-dock {visibility:hidden}
-dialog.tca-sheet {margin:auto;padding:0;border:0;position:fixed;inset:0;width:min(456px,calc(100vw - 24px));max-height:94dvh;max-width:none;height:fit-content;background:var(--tca-surface);color:var(--tca-ink);border-radius:23px;box-shadow:0 25px 90px #0b0e1140;overflow:auto;overscroll-behavior:contain}
+dialog.tca-sheet {margin:auto;padding:0;border:0;position:fixed;inset:0;width:min(408px,calc(100vw - 24px));max-height:calc(100dvh - 20px);max-width:none;height:fit-content;background:var(--tca-surface);color:var(--tca-ink);border-radius:26px;box-shadow:0 25px 90px #0b0e1140;overflow:auto;overscroll-behavior:contain}
 dialog.tca-sheet:not([open]){display:none}
 dialog.tca-sheet::backdrop {background:#08151599;backdrop-filter:blur(6px)}
-.tca-sheet .tca-bar {display:flex;position:static;width:auto;height:auto;padding:10px 12px 8px 21px;align-items:center;justify-content:space-between;background:transparent;color:inherit;font-weight:600;box-shadow:none;border:0}
-.tca-sheet .tca-bar button {display:grid;place-items:center;position:static;background:#0000000c;color:inherit;width:42px;height:42px;padding:0;border:none;border-radius:50%;cursor:pointer}
-.tca-sheet .tca-content {padding:0 12px}
-.tca-sheet iframe {display:block;margin:auto;width:100%;max-width:420px;height:clamp(375px,calc(94dvh - 145px),624px);border:0;border-radius:18px}
-body[data-venue=hudson] .tca-sheet iframe {height:390px;max-width:370px}
-.tca-sheet .tca-note {font-size:12px;line-height:1.6;text-align:center;padding:13px 13px 18px;margin:0;color:inherit}
-.tca-sheet .tca-note a {display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:4px 6px}
+
+@font-face{font-family:Bodoni;src:url("../harbor/fonts/bodoni-moda-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:400 900;font-display:swap}
+.tca-sheet *{box-sizing:border-box}
+.tca-sheet [hidden]{display:none!important}
+.tca-sheet{text-align:center;color-scheme:light}
+.tca-sheet .tca-art{position:relative;height:clamp(114px,22dvh,174px);overflow:hidden;background:var(--tca-line)}
+.tca-art>img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 54%}
+.tca-art button{border-radius:50%;display:grid;place-items:center;position:absolute;right:12px;top:12px;padding:0;width:39px;height:39px;background:rgba(255,255,251,.93);backdrop-filter:blur(8px);color:#241f1c;cursor:pointer;border:1px solid #fff9;box-shadow:0 2px 8px #23180c1c}
+.tca-art button:hover{background:white}
+.tca-seal{position:relative;display:grid;place-items:center;width:124px;height:124px;margin:-55px auto 4px;border-radius:50%;background:var(--tca-surface)}
+.tca-mark{display:grid;place-items:center;position:absolute;inset:23%;border-radius:50%;color:var(--tca-ink);background:#fff;border:1px solid var(--tca-line);box-shadow:0 3px 12px #21170b0b;font:600 17px var(--tca-font)}
+.tca-mark img{width:80%;height:76%;object-fit:contain;max-width:100%;display:block}
+.tca-seal canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.tca-sheet #tca-title{margin:0 15px 5px;line-height:1.16;letter-spacing:-.04em;font:600 clamp(24px,6.7vw,32px)/1.16 var(--tca-font);color:var(--tca-ink);text-wrap:balance}
+.tca-sheet .tca-sub{font:400 14px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--tca-copy);margin:7px 22px 20px}
+.tca-sheet .tca-content{width:calc(100% - 48px);margin:0 auto;position:relative;min-height:60px}
+.tca-sheet .tca-content span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--tca-copy);pointer-events:none}
+.tca-sheet .tca-content iframe{border:0;width:100%;display:block;height:60px;opacity:0}
+body[data-venue=harbor] .tca-sheet iframe{height:124px}
+.tca-sheet .tca-foot{margin:12px 25px 0;padding:14px 0 15px;border-top:1px solid var(--tca-line)}
+body[data-venue=harbor] .tca-foot{margin-top:1px}
+.tca-sheet .tca-foot p{color:var(--tca-copy);margin:0;font:400 12px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.tca-sheet .tca-foot div{display:flex;gap:12px;align-items:center;justify-content:center}
+.tca-sheet .tca-foot a{font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:inherit;display:inline-block;padding:7px 0 4px}
+@media(max-height:670px),(max-width:355px){.tca-sheet .tca-art{height:105px}.tca-sheet .tca-seal{width:100px;height:100px;margin-top:-44px}.tca-sheet .tca-sub{margin:5px 15px 12px}.tca-sheet .tca-foot{margin:6px 12px 0;padding:8px 0}.tca-sheet .tca-foot p{font-size:11px}.tca-sheet .tca-content{width:calc(100% - 30px)}}
+@media(max-height:515px){.tca-sheet .tca-art{height:60px}.tca-sheet .tca-seal{height:82px;width:82px;margin-top:-32px}.tca-art button{top:6px;right:7px}.tca-sheet #tca-title{font-size:24px}.tca-sheet .tca-sub{font-size:12px}.tca-sheet .tca-foot{padding:5px 0}}
 @media (max-width:720px){.tca-dock{padding:14px;bottom:calc(16px + env(safe-area-inset-bottom));right:15px}.tca-dock span{display:none}}
 @media print{.tca-dock,dialog.tca-sheet{display:none!important}}
