@@ -75,9 +75,9 @@ nav.scrolled { box-shadow:0 4px 0 rgba(17,17,17,.08); }
 .nav-inner { display:flex; align-items:center; justify-content:space-between; padding:16px 0; }
 .nav-logo { font-family:var(--font); font-weight:900; font-size:1.3rem; letter-spacing:-.02em; text-transform:uppercase; }
 .nav-logo .nav-logo-img { height:48px; width:auto; display:block; }
-/* Rubans Restauration (orange) et Immobilier (bleu) à côté du logo, décoratifs */
-nav .nav-logo, .footer-brand .nav-logo { display:inline-flex; align-items:center; gap:12px; flex-shrink:0; }
-.nav-logo::after {
+/* Rubans Restauration (orange) et Immobilier (bleu) à côté du logo du pied de page, décoratifs */
+.footer-brand .nav-logo { display:inline-flex; align-items:center; gap:12px; }
+.footer-brand .nav-logo::after {
   content:""; flex:none; width:80px; height:28px;
   background:url(../images/ruban-resto.webp) left/auto 100% no-repeat, url(../images/ruban-immo.webp) right/auto 100% no-repeat;
 }
@@ -267,10 +267,6 @@ footer { background:var(--ink); color:var(--paper); border-bottom:none; }
   .cards-5 .cell:nth-child(2n){ border-right:none; }
   .cards-5 .cell:nth-child(5){ grid-column:1 / -1; border-right:none; }
   .footer-inner{ grid-template-columns:1fr 1fr; }
-  /* Rubans empilés : l'ensemble garde la largeur de l'ancien logo seul */
-  nav .nav-logo{ gap:6px; }
-  nav .nav-logo .nav-logo-img{ height:36px; }
-  nav .nav-logo::after{ width:25px; height:38px; background-position:center top, center bottom; background-size:auto 18px; }
 }
 /* Menu resserré : sinon le logo s'écrase ou l'en-tête déborde */
 @media (min-width:641px) and (max-width:820px){
