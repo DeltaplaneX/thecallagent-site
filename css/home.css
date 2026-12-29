@@ -88,6 +88,16 @@
 .home-offer > img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-bottom: var(--bw) solid var(--ink); }
 .home-offer-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(18px, 3vw, 30px); }
 .home-offer h3 { font-size: clamp(1.5rem, 2.7vw, 2.25rem); line-height: 1.08; letter-spacing: -.035em; }
+.home-offer h3::before {
+  content: "";
+  display: inline-block;
+  width: 1.36em;
+  height: 1em;
+  margin-right: .3em;
+  vertical-align: -.14em;
+  background: url(../images/ruban-immo.webp) center/contain no-repeat;
+}
+.home-offer:has(a[href*="//restaurant."]) h3::before { background-image: url(../images/ruban-resto.webp); }
 .home-offer p { margin: 11px 0 19px; max-width: 44ch; color: var(--ink-soft); }
 .home-offer a { margin-top: auto; }
 
